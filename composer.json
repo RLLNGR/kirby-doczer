@@ -1,0 +1,21 @@
+{
+  "name": "rllngr/kirby-doczer",
+  "description": "Plugin de connexion doczer : expose en lecture seule le contenu public d'un site Kirby à l'app doczer installée sur le même serveur",
+  "type": "kirby-plugin",
+  "version": "0.1.0",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.2",
+    "getkirby/composer-installer": "^1.2"
+  },
+  "autoload": {
+    "psr-4": {
+      "Rllngr\\Doczer\\": "src/"
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "getkirby/composer-installer": true
+    }
+  }
+}

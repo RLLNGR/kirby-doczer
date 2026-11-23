@@ -1,0 +1,80 @@
+<?php
+
+declare(strict_types=1);
+
+use Kirby\Cms\App as Kirby;
+use Kirby\Http\Response;
+use Rllngr\Doczer\Connector;
+
+@include_once __DIR__ . '/vendor/autoload.php';
+
+load([
+    'Rllngr\\Doczer\\Connector' => 'src/Connector.php',
+], __DIR__);
+
+/**
+ * Plugin de connexion doczer : lecture seule, clé dans la config,
+ * requêtes acceptées seulement depuis la machine (le VPS du client).
+ *
+ * config.php :
+ *   'doczer.key'          => 'clé générée à l'installation de doczer',
+ *   'doczer.projects'     => 'projets',          // page parente des projets
+ *   'doczer.presentation' => 'a-propos',         // page de présentation (optionnel)
+ *   'doczer.fields'       => [                   // champs du site → champs doczer
+ *       'description' => 'text',
+ *       'type'        => 'typology',
+ *       'tags'        => 'tags',
+ *       'gallery'     => 'gallery',             // champ files ; vide = toutes les images
+ *   ],
+ *   'doczer.drafts'       => true,               // brouillons visibles dans doczer
+ *   'doczer.allowedIps'   => ['127.0.0.1', '::1'],
+ */
+Kirby::plugin('rllngr/kirby-doczer', [
+    'info' => [
+        'version' => '0.1.0',
+    ],
+
+    'options' => [
+        'key'          => null,
+        'projects'     => 'projets',
+        'presentation' => null,
+        'fields'       => [
+            'description' => 'text',
+            'type'        => 'typology',
+            'tags'        => 'tags',
+            'gallery'     => 'gallery',
+        ],
+        'drafts'       => true,
+        'allowedIps'   => ['127.0.0.1', '::1'],
+    ],
+
+    'routes' => [
+        [
+            'pattern' => 'doczer/api/site',
+            'action'  => fn () => Connector::guard(fn () => Connector::site()),
+        ],
+        [
+            'pattern' => 'doczer/api/projects',
+            'action'  => fn () => Connector::guard(fn () => Connector::projects()),
+        ],
+        [
+            'pattern' => 'doczer/api/projects/(:all)',
+            'action'  => fn (string $id) => Connector::guard(fn () => Connector::project($id)),
+        ],
+        [
+            // original d'un fichier, pour un doczer qui ne voit pas le dossier content sur le disque
+            'pattern' => 'doczer/api/file',
+            'action'  => function () {
+                return Connector::guard(function () {
+                    $file = Connector::findFile((string) get('id'));
+
+                    if ($file === null) {
+                        return Response::json(['error' => 'File not found'], 404);
+                    }
+
+                    return Response::file($file->root());
+                });
+            },
+        ],
+    ],
+]);
