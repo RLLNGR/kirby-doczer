@@ -88,7 +88,7 @@ class Connector
             'presentation' => $presentation === null ? null : [
                 'id'    => $presentation->id(),
                 'title' => $presentation->title()->value(),
-                'html'  => static::html($presentation->content()->get(static::field('description'))),
+                'html'  => static::html($presentation->content()->get((string) (option('rllngr.kirby-doczer.presentationField') ?: static::field('description')))),
                 'images' => static::images($presentation, null),
             ],
             'plugin'       => ['version' => kirby()->plugin('rllngr/kirby-doczer')?->version()],
@@ -202,14 +202,26 @@ class Connector
             $files = $page->content()->get($field)->toFiles();
         }
 
-        if ($files === null || $files->count() === 0) {
-            $files = $page->images()->sortBy('sort', 'asc', 'filename', 'asc');
+        // une vidéo ne s'imprime pas : on prend son affiche (`clip.mp4` → `clip-poster.jpg`, comme videozer)
+        $printable = [];
+
+        foreach ($files ?? [] as $file) {
+            $image = $file->type() === 'video' ? static::poster($page, $file) : $file;
+            if ($image !== null && $image->type() === 'image') {
+                $printable[$image->id()] = $image;
+            }
+        }
+
+        if ($printable === []) {
+            foreach ($page->images()->sortBy('sort', 'asc', 'filename', 'asc') as $file) {
+                $printable[$file->id()] = $file;
+            }
         }
 
         $content = rtrim((string) realpath(kirby()->root('content')), '/') . '/';
         $list    = [];
 
-        foreach ($files->filterBy('type', 'image') as $file) {
+        foreach ($printable as $file) {
             $root = (string) realpath($file->root());
 
             $list[] = [
@@ -227,6 +239,17 @@ class Connector
         }
 
         return $list;
+    }
+
+    protected static function poster(Page $page, File $video): File|null
+    {
+        foreach (['jpg', 'jpeg', 'png', 'webp'] as $extension) {
+            if ($poster = $page->file($video->name() . '-poster.' . $extension)) {
+                return $poster;
+            }
+        }
+
+        return null;
     }
 
     /**

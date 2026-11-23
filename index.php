@@ -17,17 +17,18 @@ load([
  * requêtes acceptées seulement depuis la machine (le VPS du client).
  *
  * config.php :
- *   'doczer.key'          => 'clé générée à l'installation de doczer',
- *   'doczer.projects'     => 'projets',          // page parente des projets
- *   'doczer.presentation' => 'a-propos',         // page de présentation (optionnel)
- *   'doczer.fields'       => [                   // champs du site → champs doczer
+ *   'rllngr.kirby-doczer.key'          => 'clé générée à l'installation de doczer',
+ *   'rllngr.kirby-doczer.projects'     => 'projets',          // page parente des projets
+ *   'rllngr.kirby-doczer.presentation' => 'a-propos',         // page de présentation (optionnel)
+ *   'rllngr.kirby-doczer.presentationField' => 'text',        // son champ de texte (défaut : celui de la description)
+ *   'rllngr.kirby-doczer.fields'       => [                   // champs du site → champs doczer
  *       'description' => 'text',
  *       'type'        => 'typology',
  *       'tags'        => 'tags',
  *       'gallery'     => 'gallery',             // champ files ; vide = toutes les images
  *   ],
- *   'doczer.drafts'       => true,               // brouillons visibles dans doczer
- *   'doczer.allowedIps'   => ['127.0.0.1', '::1'],
+ *   'rllngr.kirby-doczer.drafts'       => true,               // brouillons visibles dans doczer
+ *   'rllngr.kirby-doczer.allowedIps'   => ['127.0.0.1', '::1'],
  */
 Kirby::plugin('rllngr/kirby-doczer', [
     'info' => [
@@ -38,6 +39,7 @@ Kirby::plugin('rllngr/kirby-doczer', [
         'key'          => null,
         'projects'     => 'projets',
         'presentation' => null,
+        'presentationField' => null,
         'fields'       => [
             'description' => 'text',
             'type'        => 'typology',
