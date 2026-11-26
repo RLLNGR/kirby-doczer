@@ -1,9 +1,31 @@
 {
   "name": "rllngr/kirby-doczer",
-  "description": "Plugin de connexion doczer : expose en lecture seule le contenu public d'un site Kirby à l'app doczer installée sur le même serveur",
+  "description": "Read-only connector that exposes the public content of a Kirby site to a doczer app installed on the same server.",
   "type": "kirby-plugin",
-  "version": "0.1.0",
   "license": "MIT",
+  "authors": [
+    {
+      "name": "Nicolas Rollinger",
+      "email": "contact@rollinger.design",
+      "homepage": "https://rollinger.design",
+      "role": "Developer"
+    }
+  ],
+  "keywords": [
+    "kirby",
+    "kirby-plugin",
+    "kirby5",
+    "doczer",
+    "pdf",
+    "portfolio",
+    "api",
+    "read-only"
+  ],
+  "homepage": "https://github.com/rllngr/kirby-doczer",
+  "support": {
+    "issues": "https://github.com/rllngr/kirby-doczer/issues",
+    "source": "https://github.com/rllngr/kirby-doczer"
+  },
   "require": {
     "php": ">=8.2",
     "getkirby/composer-installer": "^1.2"
@@ -17,5 +39,9 @@
     "allow-plugins": {
       "getkirby/composer-installer": true
     }
+  },
+  "extra": {
+    "kirby-cms-path": false,
+    "installer-name": "kirby-doczer"
   }
 }
