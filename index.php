@@ -29,6 +29,8 @@ load([
  *   ],
  *   'rllngr.kirby-doczer.drafts'       => true,               // brouillons visibles dans doczer
  *   'rllngr.kirby-doczer.allowedIps'   => ['127.0.0.1', '::1'],
+ *   'rllngr.kirby-doczer.url'          => 'https://doczer.exemple.fr', // ouvre doczer depuis le menu du Panel
+ *   'rllngr.kirby-doczer.label'        => 'Dossiers',          // libellé de l'entrée (défaut : doczer)
  */
 Kirby::plugin('rllngr/kirby-doczer', [
     'options' => [
@@ -44,6 +46,20 @@ Kirby::plugin('rllngr/kirby-doczer', [
         ],
         'drafts'       => true,
         'allowedIps'   => ['127.0.0.1', '::1'],
+        'url'          => null,
+        'label'        => 'doczer',
+    ],
+
+    // Entrée dans le menu latéral du Panel : ouvre doczer dans un nouvel onglet.
+    // Pas d'URL configurée, pas d'entrée — rien à ouvrir.
+    'areas' => [
+        'doczer' => fn () => [
+            'label'  => (string) option('rllngr.kirby-doczer.label', 'doczer'),
+            'icon'   => 'book',
+            'menu'   => fn () => Connector::panelUrl() !== null,
+            'link'   => Connector::panelUrl() ?? '',
+            'target' => '_blank',
+        ],
     ],
 
     'routes' => [

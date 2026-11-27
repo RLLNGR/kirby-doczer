@@ -34,6 +34,20 @@ class Connector
         return $result instanceof Response ? $result : static::json($result);
     }
 
+    /**
+     * URL de doczer pour l'entrée de menu du Panel, seulement si elle est utilisable.
+     */
+    public static function panelUrl(): string|null
+    {
+        $url = trim((string) option('rllngr.kirby-doczer.url', ''));
+
+        if ($url === '' || preg_match('!^https?://!i', $url) !== 1) {
+            return null;
+        }
+
+        return rtrim($url, '/');
+    }
+
     public static function authorized(): bool
     {
         $key      = (string) option('rllngr.kirby-doczer.key', '');

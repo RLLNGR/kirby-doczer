@@ -34,7 +34,13 @@ In `site/config/config.php`:
 ],
 'rllngr.kirby-doczer.drafts'            => true,                  // drafts visible in doczer
 'rllngr.kirby-doczer.allowedIps'        => ['127.0.0.1', '::1', '172.16.0.0/12'], // + the Docker network
+'rllngr.kirby-doczer.url'               => 'https://doczer.example.com',  // Panel menu entry
+'rllngr.kirby-doczer.label'             => 'Folders',             // its label (default: doczer)
 ```
+
+## Panel menu
+
+Set `url` and the Panel sidebar gets an entry that opens doczer in a new tab, below *System*. No `url`, no entry — and anything that is not an `http(s)` address is ignored.
 
 ## Routes
 
