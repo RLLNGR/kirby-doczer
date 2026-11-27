@@ -31,10 +31,6 @@ load([
  *   'rllngr.kirby-doczer.allowedIps'   => ['127.0.0.1', '::1'],
  */
 Kirby::plugin('rllngr/kirby-doczer', [
-    'info' => [
-        'version' => '0.1.0',
-    ],
-
     'options' => [
         'key'          => null,
         'projects'     => 'projets',
@@ -79,4 +75,6 @@ Kirby::plugin('rllngr/kirby-doczer', [
             },
         ],
     ],
+], info: [
+    'version' => '0.1.0',
 ]);
