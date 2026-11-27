@@ -291,6 +291,6 @@ class Connector
 
     protected static function json(array $data, int $code = 200): Response
     {
-        return Response::json($data, $code, null, ['Cache-Control' => 'no-store']);
+        return Response::json($data, $code, false, ['Cache-Control' => 'no-store']);
     }
 }
